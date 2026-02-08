@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatty Sara - Japanese Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="chat-container">
+    <header>
+      <h1>Chatty Sara</h1>
+      <p>Japanese conversation practice</p>
+      <button id="new-chat" title="New Conversation">New Chat</button>
+    </header>
+    <div id="messages" class="messages"></div>
+    <form id="chat-form" class="input-area">
+      <input
+        type="text"
+        id="user-input"
+        placeholder="Type in Japanese..."
+        autocomplete="off"
+      >
+      <button type="submit" id="send-btn">Send</button>
+    </form>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
