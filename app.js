@@ -65,18 +65,19 @@ async function streamResponse(body, bubble) {
       const payload = line.slice(6);
       if (payload === "[DONE]") continue;
 
+      let parsed;
       try {
-        const { text, error } = JSON.parse(payload);
-        if (error) throw new Error(error);
-        if (text) {
-          fullText += text;
-          bubble.innerHTML = formatText(fullText);
-          scrollToBottom();
-        }
-      } catch (e) {
-        if (e.message !== "Unexpected end of JSON input") {
-          console.error("Stream parse error:", e);
-        }
+        parsed = JSON.parse(payload);
+      } catch {
+        continue;
+      }
+      if (parsed.error) {
+        throw new Error(parsed.error);
+      }
+      if (parsed.text) {
+        fullText += parsed.text;
+        bubble.innerHTML = formatText(fullText);
+        scrollToBottom();
       }
     }
   }
